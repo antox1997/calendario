@@ -1,0 +1,246 @@
+:root {
+    /* Eras Palette */
+    --primary-color: #6d5d6e; /* Midnight Purple */
+    --accent-color: #fca3b7; /* Pink */
+    --accent-light: #e6bdfa; /* Lavender */
+    --bg-color: #0f172a; /* Midnight Blue */
+    --text-color: #ffffff;
+    --text-muted: #cbd5e1;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --glass-shimmer: rgba(255, 255, 255, 0.05);
+
+    /* Eras Specifics */
+    --pink-era: #fd7de0; /* Lover */
+    --lavender-era: #b0a8d9; /* Speak Now */
+    --blue-era: #8bbce1; /* 1989 */
+    --red-era: #7d1c1c; /* Red */
+    --gold-era: #e1b12c; /* Fearless */
+    --gray-era: #b2bec3; /* folklore */
+    --emerald-era: #2d3436; /* Evermore/Rep */
+    --white-era: #f5f6fa; /* TTPD */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Background Image and Overlays */
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        135deg, 
+        rgba(109, 93, 110, 0.6) 0%, 
+        rgba(14, 21, 38, 0.8) 100%
+    ), url('background.png');
+    background-size: cover;
+    background-position: center;
+    z-index: -1;
+}
+
+/* Glassmorphism App Container */
+.app-container {
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 3rem;
+    min-height: 80vh;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 40px;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+/* Header Styles */
+.header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+}
+
+.title .accent {
+    background: linear-gradient(to right, var(--accent-color), var(--accent-light));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-style: italic;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    font-weight: 300;
+}
+
+/* Calendar Grid */
+.calendar-wrapper {
+    width: 100%;
+    margin-bottom: 3rem;
+    display: flex;
+    justify-content: center;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 15px;
+    width: 100%;
+    max-width: 800px;
+}
+
+.day-cell {
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    user-select: none;
+}
+
+.day-cell:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-5px) scale(1.05);
+    border-color: var(--accent-color);
+}
+
+.day-cell:active {
+    transform: scale(0.95);
+}
+
+.day-cell.marked::after {
+    content: "X";
+    position: absolute;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--accent-color);
+    font-family: 'Outfit', sans-serif;
+    text-shadow: 0 0 10px rgba(0,0,0,0.5);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.day-cell .day-number {
+    font-size: 1.2rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.day-cell .month-label {
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-muted);
+}
+
+/* Era Themes */
+.day-cell:nth-child(4n+1) { border-bottom: 3px solid var(--pink-era); }
+.day-cell:nth-child(4n+2) { border-bottom: 3px solid var(--lavender-era); }
+.day-cell:nth-child(4n+3) { border-bottom: 3px solid var(--blue-era); }
+.day-cell:nth-child(4n+4) { border-bottom: 3px solid var(--gold-era); }
+
+/* Footer & Countdown */
+.footer-stats {
+    width: 100%;
+    text-align: center;
+}
+
+.countdown-container {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 2rem;
+    border-radius: 24px;
+    border: 1px solid var(--glass-border);
+    display: inline-block;
+}
+
+.countdown-label {
+    font-size: 1rem;
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.countdown-display {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.countdown-unit {
+    display: flex;
+    flex-direction: column;
+}
+
+.countdown-unit .number {
+    font-size: 3rem;
+    font-weight: 800;
+    font-family: 'Outfit', sans-serif;
+    color: var(--accent-color);
+    line-height: 1;
+}
+
+.countdown-unit .unit-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.countdown-separator {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--glass-border);
+    margin-top: -10px;
+}
+
+@keyframes popIn {
+    0% { transform: scale(0); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .app-container {
+        margin: 1rem;
+        padding: 1.5rem;
+        border-radius: 25px;
+    }
+    .title { font-size: 2.2rem; }
+    .calendar-grid { gap: 10px; }
+    .countdown-display { gap: 0.8rem; }
+    .countdown-unit .number { font-size: 2rem; }
+    .day-cell::after { font-size: 1.8rem; }
+}

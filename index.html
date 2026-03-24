@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magic Countdown | Taylor Swift Calendar</title>
+    <meta name="description"
+        content="A premium, Taylor Swift themed interactive calendar. Track your days and countdown the hours.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome for icons if needed -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-overlay"></div>
+
+    <main class="app-container">
+        <header class="header">
+            <h1 class="title">The <span class="accent">Magic</span> Calendar</h1>
+            <p class="subtitle">Counting down the hours, minutes, and seconds until the magic begins.</p>
+        </header>
+
+        <section class="calendar-wrapper">
+            <div id="calendar-grid" class="calendar-grid">
+                <!-- Generating calendar in JS -->
+            </div>
+        </section>
+
+        <footer class="footer-stats">
+            <div class="countdown-container">
+                <div id="countdown-label" class="countdown-label">Tiempo faltante para el primer día</div>
+                <div class="countdown-display">
+                    <div class="countdown-unit">
+                        <span id="days-left" class="number">--</span>
+                        <span class="unit-label">Días</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-unit">
+                        <span id="hours-left" class="number">--</span>
+                        <span class="unit-label">Horas</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-unit">
+                        <span id="minutes-left" class="number">--</span>
+                        <span class="unit-label">Minutos</span>
+                    </div>
+                    <div class="countdown-separator">:</div>
+                    <div class="countdown-unit">
+                        <span id="seconds-left" class="number">--</span>
+                        <span class="unit-label">Segundos</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
