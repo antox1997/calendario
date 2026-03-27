@@ -20,6 +20,10 @@ document.addEventListener('DOMContentLoaded', () => {
         return `${date.getDate()} ${months[date.getMonth()]}`;
     };
 
+    // Persistence Key
+    const STORAGE_KEY = 'ts_calendar_marked_days';
+    let markedDays = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+
     // Calculate total days
     const daysDiff = Math.ceil((endDate - startDate) / (1000 * 60 * 60 * 24));
 
@@ -27,9 +31,15 @@ document.addEventListener('DOMContentLoaded', () => {
     for (let i = 0; i <= daysDiff; i++) {
         const currentDate = new Date(startDate);
         currentDate.setDate(startDate.getDate() + i);
+        const dateISO = currentDate.toISOString().split('T')[0]; // Use simple date string for easier matching
 
         const dayCell = document.createElement('div');
         dayCell.classList.add('day-cell');
+        
+        // Load marked state
+        if (markedDays.includes(dateISO)) {
+            dayCell.classList.add('marked');
+        }
         
         // Month and day label
         const monthLabel = document.createElement('span');
@@ -44,17 +54,22 @@ document.addEventListener('DOMContentLoaded', () => {
         dayCell.appendChild(monthLabel);
         
         // Store technical date
-        dayCell.dataset.dateString = currentDate.toISOString();
+        dayCell.dataset.dateString = dateISO;
         dayCell.dataset.formatted = formatDateShort(currentDate);
 
-        // Click event to toggle 'X' for hobby only
+        // Click event to toggle 'X' and save state
         dayCell.addEventListener('click', () => {
             dayCell.classList.toggle('marked');
             
-            // Optional feedback effect
             if (dayCell.classList.contains('marked')) {
-                // ...
+                if (!markedDays.includes(dateISO)) {
+                    markedDays.push(dateISO);
+                }
+            } else {
+                markedDays = markedDays.filter(d => d !== dateISO);
             }
+            
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(markedDays));
         });
 
         calendarGrid.appendChild(dayCell);

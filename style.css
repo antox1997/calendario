@@ -235,12 +235,45 @@ body {
 @media (max-width: 768px) {
     .app-container {
         margin: 1rem;
-        padding: 1.5rem;
-        border-radius: 25px;
+        padding: 2rem 1.5rem;
+        border-radius: 30px;
+        min-height: auto;
     }
+    
     .title { font-size: 2.2rem; }
-    .calendar-grid { gap: 10px; }
-    .countdown-display { gap: 0.8rem; }
+    
+    .calendar-grid { 
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px; 
+    }
+    
+    .countdown-display { gap: 1rem; }
     .countdown-unit .number { font-size: 2rem; }
-    .day-cell::after { font-size: 1.8rem; }
+    .day-cell::after { font-size: 2.2rem; }
+}
+
+@media (max-width: 480px) {
+    .title { font-size: 1.8rem; }
+    .subtitle { font-size: 0.9rem; }
+    
+    .calendar-grid { 
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px; 
+    }
+    
+    .app-container {
+        padding: 1.5rem 1rem;
+    }
+
+    .countdown-display { 
+        gap: 0.5rem; 
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .countdown-unit .number { font-size: 1.8rem; }
+    
+    .countdown-separator {
+        display: none; /* Hide colons on very small screens to save space */
+    }
 }
